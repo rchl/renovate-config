@@ -1,4 +1,5 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
     "security:minimumReleaseAgeNpm",
@@ -8,10 +9,10 @@
   "schedule": [
     "after 10am on monday"
   ],
-  "meteor": {
-    "enabled": false
-  },
   "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "npm": {
     "commitMessageTopic": "{{prettyDepType}} {{depName}}"
   },
@@ -26,18 +27,12 @@
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch",
       "matchFileNames": [
-        "package.json"
+        "**/package.json"
       ],
       "matchUpdateTypes": [
         "minor",
         "patch"
-      ],
-      "lockFileMaintenance": {
-        "enabled": true,
-        "extends": [
-          "schedule:weekly"
-        ]
-      }
+      ]
     }
   ]
 }
